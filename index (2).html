@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погода Онлайн</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #4facfe, #00f2fe);
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            padding: 30px 10px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+
+        .weather-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 300px;
+            margin: 40px auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .temp {
+            font-size: 50px;
+            font-weight: bold;
+        }
+
+        .description {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .details {
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            background: white;
+            color: #0077ff;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #f0f0f0;
+        }
+
+        .world-weather {
+            margin: 60px 20px;
+        }
+
+        .countries {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .country-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 15px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌤 Погода Онлайн</h1>
+    <p>Актуальна інформація про погодні умови</p>
+</header>
+
+<div class="weather-box">
+    <div class="temp" id="temperature">+18°C</div>
+    <div class="description" id="description">Сонячно</div>
+    <div class="details">
+        💧 Вологість: <span id="humidity">60%</span><br>
+        🌬 Вітер: <span id="wind">5 м/с</span>
+    </div>
+    <button onclick="changeWeather()">Оновити погоду</button>
+</div>
+
+<section class="world-weather">
+    <h2>🌍 Погода у світі</h2>
+    <div class="countries">
+        <div class="country-card">
+            <h3>🇺🇦 Україна</h3>
+            <p>+12°C</p>
+            <p>Хмарно</p>
+        </div>
+
+        <div class="country-card">
+            <h3>🇺🇸 США</h3>
+            <p>+22°C</p>
+            <p>Сонячно</p>
+        </div>
+
+        <div class="country-card">
+            <h3>🇩🇪 Німеччина</h3>
+            <p>+9°C</p>
+            <p>Дощ</p>
+        </div>
+
+        <div class="country-card">
+            <h3>🇯🇵 Японія</h3>
+            <p>+18°C</p>
+            <p>Мінлива хмарність</p>
+        </div>
+
+        <div class="country-card">
+            <h3>🇨🇦 Канада</h3>
+            <p>+3°C</p>
+            <p>Сніг</p>
+        </div>
+
+        <div class="country-card">
+            <h3>🇦🇺 Австралія</h3>
+            <p>+27°C</p>
+            <p>Сонячно</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Погода Онлайн | Навчальний проєкт
+</footer>
+
+<script>
+    function changeWeather() {
+        const temps = ["+15°C", "+20°C", "+10°C", "+25°C"];
+        const descriptions = ["Хмарно", "Сонячно", "Дощ", "Мінлива хмарність"];
+        const humidities = ["50%", "65%", "70%", "55%"];
+        const winds = ["3 м/с", "5 м/с", "7 м/с", "4 м/с"];
+
+        const randomIndex = Math.floor(Math.random() * temps.length);
+
+        document.getElementById("temperature").textContent = temps[randomIndex];
+        document.getElementById("description").textContent = descriptions[randomIndex];
+        document.getElementById("humidity").textContent = humidities[randomIndex];
+        document.getElementById("wind").textContent = winds[randomIndex];
+    }
+</script>
+
+</body>
+</html>
